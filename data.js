@@ -97,7 +97,7 @@ window.PLAN = {
   ],
 
   sunday: [
-    ["2027-01-03", "Sis Iye", "Pastor Banjo", "Bro Kobi", "Sis Sophia", "Bro Stanley", "Pastor Banjo"],
+       ["2027-01-03", "", "", "", "", "", ""],
     ["2027-01-10", "Sis Felicia", "Pastor Banjo", "Sis Kate", "Sis Iye", "Bro Stanley", "Pastor Banjo"],
     ["2027-01-17", "Sis Iye", "Pastor Banjo", "Bro Kobi", "Sis Felicia", "Bro Stanley", "Pastor Banjo"],
     ["2027-01-24", "Sis Felicia", "Pastor Banjo", "Sis Kate", "Sis Jackline", "Bro Stanley", "Pastor Banjo"],
@@ -149,5 +149,6 @@ window.PLAN = {
     ["2027-12-12", "Sis Iye", "Bro Simon", "Pastor Banjo", "Sis Felicia", "Bro Stanley", "Bro Kobi"],
     ["2027-12-19", "Bro Stanley", "Pastor Banjo", "Bro Kobi", "Sis Sophia", "Bro Simon", "Pastor Banjo"],
     ["2027-12-26", "Bro Kobi", "Bro Simon", "Sis Kate", "Sis Jackline", "Bro Stanley", "Pastor Banjo"],
+
   ]
 };
