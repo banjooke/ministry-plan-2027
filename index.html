@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A5F">
+<title>Ministry Plan 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ministry Plan">
+<style>
+:root{--navy:#1F3A5F;--ink:#1d2733;--muted:#4f5b6a;--line:#d6dde6;--bg:#f4f6f9;--card:#fff;--fri:#dce6f2;--fri-ink:#1F3A5F;--sun:#fff2cc;--sun-ink:#5a4300;--acc:#0b5fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;padding-bottom:84px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 20px}
+header.top{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+header.top h1{margin:0;font-size:1.25rem;line-height:1.25}
+header.top p{margin:4px 0 0;font-size:.85rem;color:#e6edf6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:1.02rem;color:var(--navy)}
+.eyebrow{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.big{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.2;margin:2px 0}
+.away{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.fri{background:var(--fri);color:var(--fri-ink)}
+.tag.sun{background:var(--sun);color:var(--sun-ink)}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+.row .l{min-width:0}
+.row .who{font-weight:600;font-size:1.05rem}
+.row .what{font-size:.82rem;color:var(--muted)}
+.row .time{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.row.me .who{background:#ffe08a;border-radius:4px;padding:0 4px}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button,.chip{flex:1;font:inherit;font-weight:600;padding:10px 8px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+label{display:block;font-weight:600;margin:4px 0 6px}
+select,input[type=date]{width:100%;font:inherit;font-size:1.05rem;padding:12px 10px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.list{list-style:none;margin:0;padding:0}
+.item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;overflow:hidden}
+.item.past{opacity:.6}
+.item.sel{border-color:#b45309;box-shadow:0 0 0 3px #ffe3b3}
+.note{background:#fff7e0;border:1px solid #f0d27a;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:.9rem}
+.item.next{border-color:var(--acc);box-shadow:0 0 0 2px #dbe7ff}
+.item summary,.item .head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;list-style:none}
+.item summary::-webkit-details-marker{display:none}
+.item .d{font-weight:700}
+.item .sub{font-size:.85rem;color:var(--muted)}
+.item .body{padding:0 14px 10px}
+.roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.role{font-size:.78rem;background:#eef2f7;border-radius:6px;padding:2px 7px;color:var(--ink)}
+.empty{color:var(--muted);padding:8px 0}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.bar button{flex:1;font:inherit;font-size:.8rem;font-weight:600;padding:10px 4px 9px;border:0;background:none;color:var(--muted);cursor:pointer}
+nav.bar button .ic{display:block;margin:0 auto 2px}
+nav.bar button[aria-current="page"]{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
+footer{font-size:.8rem;color:var(--muted);padding:2px 4px 8px}
+@media (forced-colors:active){.tag,header.top{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top" data-artifact-component="header" tabindex="0" aria-label="Ministry Plan 2027 header">
+<h1 id="appTitle">Ministry Plan 2027</h1>
+<p id="appSub">Friday prayer meetings and Sunday services, in one place.</p>
+</header>
+<div id="view" aria-live="polite"></div>
+<footer id="foot"></footer>
+</main>
+<nav class="bar" aria-label="Main sections">
+<button id="n-home" data-tab="home"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Next</button>
+<button id="n-plan" data-tab="plan"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Full plan</button>
+<button id="n-mine" data-tab="mine"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My turns</button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+(function(){
+var DATA=window.PLAN;
+if(!DATA||!DATA.friday||!DATA.sunday){document.getElementById('view').innerHTML='<section class="card"><b>The plan data could not be loaded.</b><div class="empty">Check that data.js is in the same folder and has no typing mistakes.</div></section>';return;}
+var META=DATA.meta||{};
+if(META.title){document.getElementById('appTitle').textContent=META.title;document.title=META.title;}
+if(META.subtitle)document.getElementById('appSub').textContent=META.subtitle;
+document.getElementById('foot').textContent='Plan updated: '+(META.updated||'')+'. Contact '+(META.contact||'the ministry team')+' for changes.';
+var LOCALE='en-US',DAY=86400000;
+var SUN=[
+ {k:'tod',n:'Time of Dominion',t:'09:30 - 10:00'},
+ {k:'ghs1',n:'GHS I',t:'10:00 - 10:10'},
+ {k:'sts',n:'STS',t:'10:10 - 10:40'},
+ {k:'qa',n:'Q&A / Summary',t:'10:40 - 10:55',fixed:'Pastor Banjo'},
+ {k:'int',n:'Intercessory Prayers',t:'10:55 - 11:05'},
+ {k:'ann',n:'Announcement / Bible Reading / Giving',t:'11:05 - 11:15'},
+ {k:'pw',n:'Praise Worship',t:'11:15 - 11:35',fixed:'Choir'},
+ {k:'ghs2',n:'GHS II / Choir Song',t:'11:35 - 11:45',fixed:'Choir'},
+ {k:'ser',n:'Sermon + Prayer',t:'11:45 - 12:30'},
+ {k:'clo',n:'Closing',t:'12:00 - 12:35',follow:'ser'}
+];
+SUN.forEach(function(d){if(DATA.times&&DATA.times[d.k])d.t=DATA.times[d.k];});
+var FRI=[{k:'s1',n:'Session 1: Opening prayers, choruses & testimonies'},{k:'s2',n:'Session 2: Word & exhortation'}];
+
+var meetings=[];
+DATA.friday.forEach(function(r){meetings.push({kind:'fri',t:Date.parse(r[0]+'T00:00:00Z'),v:{s1:r[1],s2:r[2]}});});
+DATA.sunday.forEach(function(r){meetings.push({kind:'sun',t:Date.parse(r[0]+'T00:00:00Z'),v:{tod:r[1],ghs1:r[2],sts:r[3],int:r[4],ann:r[5],ser:r[6]}});});
+meetings=meetings.filter(function(m){return isFinite(m.t);});
+meetings.sort(function(a,b){return a.t-b.t||(a.kind==='fri'?-1:1);});
+
+function whoFor(m,def){
+  if(m.kind==='fri')return m.v[def.k];
+  if(def.fixed)return def.fixed;
+  if(def.follow)return m.v[def.follow];
+  return m.v[def.k];
+}
+function partsOf(m){
+  var defs=m.kind==='fri'?FRI:SUN;
+  return defs.map(function(d){return {n:d.n,t:d.t||'',who:whoFor(m,d)};});
+}
+function fmt(t,o){return new Intl.DateTimeFormat(LOCALE,Object.assign({timeZone:'UTC'},o)).format(new Date(t));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function today(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+function dayLabel(t){return fmt(t,{weekday:'short',day:'numeric',month:'short'});}
+function longLabel(t){return fmt(t,{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function kindName(k){return k==='fri'?'Friday prayer meeting':'Sunday service';}
+function away(d){if(d===0)return 'Today';if(d===1)return 'Tomorrow';if(d<0)return Math.abs(d)+' days ago';if(d<14)return 'In '+d+' days';return 'In '+Math.round(d/7)+' weeks';}
+function iso(t){return new Date(t).toISOString().slice(0,10);}
+function monthKey(t){var d=new Date(t);return d.getUTCFullYear()*100+d.getUTCMonth();}
+function nextOf(kind){var t=today();for(var i=0;i<meetings.length;i++){var m=meetings[i];if((!kind||m.kind===kind)&&m.t>=t)return m;}return null;}
+function people(){var s={};meetings.forEach(function(m){partsOf(m).forEach(function(p){if(p.who&&p.who!=='Choir')s[p.who]=1;});});return Object.keys(s).sort();}
+function turns(name){
+  var out=[];
+  meetings.forEach(function(m){
+    var r=partsOf(m).filter(function(p){return p.who===name;});
+    if(r.length)out.push({m:m,roles:r});
+  });
+  return out;
+}
+function roleShort(m,p){return m.kind==='fri'?p.n.split(':')[0]:p.n;}
+
+var state={tab:'home',kind:'fri',month:null,person:'',filter:'all',focus:null,jump:'',note:'',scroll:false};
+try{state.person=localStorage.getItem('minPerson')||'';}catch(e){}
+
+function partsHtml(m,me){
+  return partsOf(m).map(function(p){
+    var mine=me&&p.who===me;
+    return '<div class="row'+(mine?' me':'')+'"><div class="l"><div class="who">'+esc(p.who)+'</div><div class="what">'+esc(p.n)+'</div></div><div class="time">'+esc(p.t)+'</div></div>';
+  }).join('');
+}
+function nextCard(kind){
+  var m=nextOf(kind);
+  if(!m)return '<section class="card"><div class="eyebrow">'+esc(kindName(kind))+'</div><div class="empty">No more meetings this year.</div></section>';
+  var diff=Math.round((m.t-today())/DAY);
+  return '<section class="card" tabindex="0" aria-label="Next '+esc(kindName(kind))+': '+esc(longLabel(m.t))+'">'
+   +'<span class="tag '+kind+'">'+esc(kindName(kind))+'</span>'
+   +'<div class="big">'+esc(longLabel(m.t))+'</div><div class="away">'+esc(away(diff))+'</div>'
+   +partsHtml(m,state.person)+'</section>';
+}
+function comingUp(){
+  var t=today(),n=0,out=[];
+  for(var i=0;i<meetings.length&&n<8;i++){
+    var m=meetings[i];if(m.t<t)continue;n++;
+    var v=m.kind==='fri'?'Session 2: '+m.v.s2:'STS: '+m.v.sts+' | Sermon: '+m.v.ser;
+    out.push('<li class="item"><div class="head" style="cursor:default"><div><div class="d">'+esc(dayLabel(m.t))+'</div><div class="sub">'+esc(v)+'</div></div><span class="tag '+m.kind+'">'+(m.kind==='fri'?'Friday':'Sunday')+'</span></div></li>');
+  }
+  return '<section aria-label="Coming up"><h2 style="margin:6px 2px 8px;font-size:1.02rem;color:var(--navy)">Coming up</h2><ul class="list">'+out.join('')+'</ul></section>';
+}
+function renderHome(){return nextCard('fri')+nextCard('sun')+comingUp();}
+
+function renderPlan(){
+  var list=meetings.filter(function(m){return m.kind===state.kind;});
+  var keys=[],seen={};
+  list.forEach(function(m){var k=monthKey(m.t);if(!seen[k]){seen[k]=1;keys.push({k:k,l:fmt(m.t,{month:'long',year:'numeric'})});}});
+  if(state.month===null||!seen[state.month]){var nx=nextOf(state.kind);state.month=nx?monthKey(nx.t):keys[0].k;}
+  var nx2=nextOf(state.kind),me=state.person;
+  var items=list.filter(function(m){return monthKey(m.t)===state.month;}).map(function(m){
+    var past=m.t<today(),isNext=nx2&&nx2.t===m.t;
+    var isSel=state.focus===m.t;
+    var cls='item'+(past?' past':'')+(isNext?' next':'')+(isSel?' sel':'');
+    var sub=m.kind==='fri'?('Session 1: '+m.v.s1+' | Session 2: '+m.v.s2):('STS: '+m.v.sts+' | Sermon: '+m.v.ser);
+    var head='<div><div class="d">'+esc(dayLabel(m.t))+(isNext?' (next)':'')+'</div><div class="sub">'+esc(sub)+'</div></div><span aria-hidden="true">&#9662;</span>';
+    return '<li><details class="'+cls+'"'+((isNext||isSel)?' open':'')+'><summary>'+head+'</summary><div class="body">'+partsHtml(m,me)+'</div></details></li>';
+  }).join('');
+  var firstT=meetings[0].t,lastT=meetings[meetings.length-1].t;
+  var jumpHtml='<label for="jump">Jump to a date</label><input type="date" id="jump" min="'+iso(firstT)+'" max="'+iso(lastT)+'" value="'+esc(state.jump)+'">'+(state.note?'<div class="note" role="status">'+esc(state.note)+'</div>':'');
+  return jumpHtml+'<div class="seg" style="margin-top:12px" role="group" aria-label="Meeting type">'
+   +'<button data-kind="fri" aria-pressed="'+(state.kind==='fri')+'">Friday prayer</button>'
+   +'<button data-kind="sun" aria-pressed="'+(state.kind==='sun')+'">Sunday service</button></div>'
+   +'<label for="month">Month</label><select id="month">'+keys.map(function(o){return '<option value="'+o.k+'"'+(o.k===state.month?' selected':'')+'>'+esc(o.l)+'</option>';}).join('')+'</select>'
+   +'<ul class="list" style="margin-top:12px">'+items+'</ul>'
+   +(me?'<div class="sub" style="padding:0 4px">Highlighted: '+esc(me)+'</div>':'');
+}
+
+function renderMine(){
+  var names=people();
+  var sel='<label for="person">Pick your name</label><select id="person"><option value="">Choose a name...</option>'
+   +names.map(function(n){return '<option value="'+esc(n)+'"'+(n===state.person?' selected':'')+'>'+esc(n)+'</option>';}).join('')+'</select>';
+  if(!state.person)return '<section class="card">'+sel+'<div class="empty">Choose your name to see every Friday and Sunday you are on.</div></section>';
+  var all=turns(state.person);
+  var nf=all.filter(function(x){return x.m.kind==='fri';}).length,ns=all.length-nf;
+  var shown=all.filter(function(x){return state.filter==='all'||x.m.kind===state.filter;});
+  var t=today(),nxIdx=-1;
+  for(var i=0;i<shown.length;i++){if(shown[i].m.t>=t){nxIdx=i;break;}}
+  var items=shown.map(function(x,i){
+    var diff=Math.round((x.m.t-t)/DAY);
+    var cls='item'+(diff<0?' past':'')+(i===nxIdx?' next':'');
+    var roles=x.roles.map(function(p){return '<span class="role">'+esc(roleShort(x.m,p))+(p.t?' &middot; '+esc(p.t.split(' - ')[0]):'')+'</span>';}).join('');
+    return '<li class="'+cls+'"><div class="head" style="cursor:default"><div><div class="d">'+esc(dayLabel(x.m.t))+'</div><div class="sub">'+(i===nxIdx?'Next turn. ':'')+esc(away(diff))+'</div><div class="roles">'+roles+'</div></div><span class="tag '+x.m.kind+'">'+(x.m.kind==='fri'?'Friday':'Sunday')+'</span></div></li>';
+  }).join('');
+  return '<section class="card">'+sel
+   +'<div class="away" style="margin-top:10px">'+esc(state.person)+': '+all.length+' meetings ('+nf+' Friday, '+ns+' Sunday)'+(nxIdx>=0?'. Next: '+esc(dayLabel(shown[nxIdx].m.t)):'')+'</div>'
+   +'<div class="seg" role="group" aria-label="Filter">'
+   +['all','fri','sun'].map(function(f){return '<button class="chip" data-filter="'+f+'" aria-pressed="'+(state.filter===f)+'">'+(f==='all'?'All':f==='fri'?'Fridays':'Sundays')+'</button>';}).join('')
+   +'</div></section>'
+   +'<ul class="list">'+(items||'<li class="empty">No turns in this view.</li>')+'</ul>';
+}
+
+function render(){
+  var v=document.getElementById('view');
+  v.innerHTML=state.tab==='home'?renderHome():state.tab==='plan'?renderPlan():renderMine();
+  if(state.scroll){state.scroll=false;var se=document.querySelector('.item.sel');if(se&&se.scrollIntoView)se.scrollIntoView({block:'center'});}
+  ['home','plan','mine'].forEach(function(k){var b=document.getElementById('n-'+k);if(k===state.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){state.tab=b.dataset.tab;render();window.scrollTo(0,0);}
+  else if(b.dataset.kind){state.kind=b.dataset.kind;state.month=null;state.focus=null;state.jump='';state.note='';render();}
+  else if(b.dataset.filter){state.filter=b.dataset.filter;render();}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='month'){state.month=Number(e.target.value);state.focus=null;state.jump='';state.note='';render();}
+  if(e.target.id==='jump'){
+    var v=e.target.value;state.jump=v;state.note='';state.focus=null;
+    if(v){
+      var t=Date.parse(v+'T00:00:00Z'),hit=null,exact=false;
+      for(var i=0;i<meetings.length;i++){if(meetings[i].t===t){hit=meetings[i];exact=true;break;}}
+      if(!hit){for(var j=0;j<meetings.length;j++){if(meetings[j].t>t){hit=meetings[j];break;}}}
+      if(hit){state.kind=hit.kind;state.month=monthKey(hit.t);state.focus=hit.t;state.scroll=true;
+        if(!exact)state.note='No meeting on '+longLabel(t)+'. Showing the next one: '+dayLabel(hit.t)+' ('+kindName(hit.kind).toLowerCase()+').';}
+      else state.note='No meetings after '+longLabel(t)+'.';
+    }
+    render();
+  }
+  if(e.target.id==='person'){state.person=e.target.value;try{localStorage.setItem('minPerson',state.person);}catch(x){}render();}
+});
+render();
+})();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
