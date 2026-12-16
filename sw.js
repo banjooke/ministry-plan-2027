@@ -1,6 +1,6 @@
 /* Service worker: lets the app open offline and be installed on the home screen.
    Change CACHE_VERSION whenever you update the plan so phones pick up the new data. */
-var CACHE_VERSION = "v1";
+var CACHE_VERSION = "v2";
 var CACHE = "ministry-plan-" + CACHE_VERSION;
 var FILES = ["./", "index.html", "data.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
