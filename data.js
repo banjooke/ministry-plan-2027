@@ -97,7 +97,7 @@ window.PLAN = {
   ],
 
   sunday: [
-          ["2027-01-03", "Combined service", "Combined service", "Combined service", "Combined service", "Combined service", "Combined service"],
+    ["2027-01-03", "Combined service", "Combined service", "Combined service", "Combined service", "Combined service", "Combined service"],
     ["2027-01-10", "Sis Felicia", "Pastor Banjo", "Sis Kate", "Sis Iye", "Bro Stanley", "Pastor Banjo"],
     ["2027-01-17", "Sis Iye", "Pastor Banjo", "Bro Kobi", "Sis Felicia", "Bro Stanley", "Pastor Banjo"],
     ["2027-01-24", "Sis Felicia", "Pastor Banjo", "Pastor Banjo", "Sis Jackline", "Bro Stanley", "Pastor Banjo"],
